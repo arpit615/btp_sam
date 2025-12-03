@@ -1,0 +1,14 @@
+# Python venv
+.venv/
+
+# Bytecode & cache
+__pycache__/
+*.pyc
+
+# PyCharm / IDE
+.idea/
+.vscode/
+
+# OS junk
+.DS_Store
+Thumbs.db

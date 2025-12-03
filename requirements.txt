@@ -1,0 +1,24 @@
+# Core PyTorch + vision/audio
+torch
+torchvision
+torchaudio
+
+# Vision Transformer + model zoo
+timm
+
+# Federated learning + simulation
+flwr[simulation]
+ray
+
+# Data science utilities
+numpy
+pandas
+scikit-learn
+
+# Plotting & image handling
+matplotlib
+pillow
+opencv-python
+
+# Progress bars
+tqdm

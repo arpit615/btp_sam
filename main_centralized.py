@@ -4,6 +4,7 @@ from src.datasets.oasis_dataset import OasisDataset
 from src.utils.transform import get_transforms
 from src.models.resnet_classifier import ResNetClassifier
 from src.models.vit_classifier import ViTClassifier
+from src.models.hybrid_resnet_vit import HybridResNetViT
 from src.training.train_centralized import fit
 
 def main():
@@ -21,9 +22,12 @@ def main():
     val_loader = DataLoader(val_dataset, batch_size=32, shuffle=False)
 
     #model = ResNetClassifier(num_classes=4)
-    # Initialize the ViT model
-    model = ViTClassifier(num_classes=4)
+    #model = ViTClassifier(num_classes=4)
+    # Initialize the Hybrid ResNet + ViT model
+    model = HybridResNetViT(num_classes=4)
+    model = model.to(device)  # Move model to GPU or CPU
 
+    #Start training the model
     fit(model, train_loader, val_loader, num_epochs=10, lr=0.001, device=device)
 
 
